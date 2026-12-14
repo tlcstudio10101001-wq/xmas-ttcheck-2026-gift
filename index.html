@@ -154,7 +154,7 @@
             <a class="store-btn web" href="https://www.bitopro.com/users/sign_up">網頁版註冊</a>
           </div>
           <div class="search-fallback">
-            <span>跳轉沒反應？直接到商店搜尋：<b>BitoPro</b></span>
+            <span>跳轉沒反應或顯示找不到？商店搜尋：<b>BitoPro</b></span>
             <button class="mini-copy" id="btnCopyApp" onclick="copyRaw('BitoPro', 'btnCopyApp')">複製名稱</button>
           </div>
         </div>
@@ -190,7 +190,7 @@
     document.getElementById("codeDisplay").textContent = DATA.code;
     document.getElementById("keyDisplay").textContent = DATA.key;
 
-    // 偵測裝置系統與內建瀏覽器環境，優化商店跳轉
+    // 偵測裝置系統與內建瀏覽器環境，一律使用標準 HTTPS 連結避免 market:// 報錯
     (function detectEnvironment() {
       const ua = navigator.userAgent || "";
       const isInApp = /Line|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
@@ -205,14 +205,6 @@
       } else if (/Android/i.test(ua)) {
         primaryBtn.href = "https://play.google.com/store/apps/details?id=com.bitoex.bitoproapp";
         primaryBtn.textContent = "🤖 前往 Google Play 下載 BitoPro";
-        primaryBtn.addEventListener("click", function (e) {
-          // 嘗試喚起原生 Play 商店 App，若無則 fallback 網頁版
-          const marketUrl = "market://details?id=com.bitoex.bitoproapp";
-          const webUrl = "https://play.google.com/store/apps/details?id=com.bitoex.bitoproapp";
-          window.location.href = marketUrl;
-          setTimeout(() => { window.location.href = webUrl; }, 600);
-          e.preventDefault();
-        });
       } else {
         primaryBtn.href = "https://www.bitopro.com/users/sign_up";
         primaryBtn.textContent = "💻 前往 BitoPro 官方網頁版註冊";
