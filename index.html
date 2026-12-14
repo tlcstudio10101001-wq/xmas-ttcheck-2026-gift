@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 聖誕快樂・交換禮物卡｜BitoPro TTCheck</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, #74927a 0%, #58755e 100%); color: #1f2937; padding: 20px;
+    }
+    .card {
+      background: #fdfbf7; color: #2b3a2e; width: 100%; max-width: 420px;
+      border-radius: 24px; padding: 28px 24px; box-shadow: 0 20px 45px rgba(24, 38, 27, 0.25);
+      border: 2px solid #d4af37; text-align: center; position: relative;
+    }
+    .icon-top {
+      font-size: 26px; color: #c59b27; margin-bottom: 4px; letter-spacing: 6px;
+    }
+    .en-title {
+      font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #c25949; margin-bottom: 6px;
+    }
+    h1 { font-size: 24px; margin: 0 0 6px; color: #233827; font-weight: 800; }
+    .sub-brand { font-size: 15px; font-weight: 600; color: #3b5240; margin-bottom: 12px; }
+    .blessing {
+      display: inline-block; background: #ffffff; color: #9e3f32; border: 1px solid #e5d8b8;
+      font-weight: 700; font-size: 14px; padding: 5px 16px; border-radius: 999px; margin-bottom: 20px;
+    }
+    .box {
+      background: #ffffff; border: 1.5px solid #e6dec8; border-radius: 16px; padding: 14px; margin-bottom: 14px; text-align: left;
+    }
+    .label { font-size: 13px; font-weight: 700; color: #4a5d4e; margin-bottom: 6px; }
+    .code-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 15px; color: #111827; word-break: break-all;
+      background: #f6f4ee; padding: 10px 12px; border-radius: 10px; border: 1px solid #e5e0d3; margin-bottom: 10px;
+    }
+    button {
+      width: 100%; border: none; border-radius: 12px; padding: 12px; font-size: 15px;
+      font-weight: 700; cursor: pointer; transition: 0.15s;
+    }
+    .btn-code { background: #5c7c63; color: #fff; }
+    .btn-code:active { background: #48634e; }
+    .btn-key { background: #c25949; color: #fff; }
+    .btn-key:active { background: #a34739; }
+    .copied { background: #2e7d32 !important; }
+    .steps {
+      text-align: left; font-size: 13.5px; color: #374151; background: #f4f1e8;
+      border: 1px solid #e2dac3; border-radius: 16px; padding: 16px; margin-top: 18px; line-height: 1.65;
+    }
+    .steps-title { font-weight: 800; color: #233827; margin-bottom: 6px; font-size: 14px; text-align: center; }
+    .footer-ribbon {
+      margin-top: 20px; background: #c25949; color: #fdfbf7; font-weight: 700; font-size: 14px;
+      padding: 8px 16px; border-radius: 10px; letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="icon-top">🕊️ ✝️ ✨</div>
+    <div class="en-title">MERRY CHRISTMAS</div>
+    <h1>聖誕快樂・交換禮物卡</h1>
+    <div class="sub-brand">BitoPro TTCheck 數位紅包</div>
+    <div class="blessing">喜樂平安・主恩滿溢</div>
+
+    <div class="box">
+      <div class="label">STEP 1｜TTCheck 代碼（可先查詢金額）</div>
+      <div class="code-val" id="codeDisplay"></div>
+      <button class="btn-code" id="btnCode" onclick="copyText('code', 'btnCode')">📋 點擊複製代碼</button>
+    </div>
+
+    <div class="box">
+      <div class="label">STEP 2｜TTCheck 密鑰（確認後領取入帳）</div>
+      <div class="code-val" id="keyDisplay"></div>
+      <button class="btn-key" id="btnKey" onclick="copyText('key', 'btnKey')">🔑 點擊複製密鑰</button>
+    </div>
+
+    <div class="steps">
+      <div class="steps-title">✦ 兌換步驟 ✦</div>
+      1. 點擊上方按鈕複製【代碼】與【密鑰】<br />
+      2. 打開 BitoPro App → 點選「<b>資產</b>」→「<b>TTCheck 禮物卡</b>」<br />
+      3. 貼上「代碼」與「密鑰」，點選「<b>兌換</b>」即刻入帳！
+    </div>
+
+    <div class="footer-ribbon">祝你聖誕快樂・以馬內利</div>
+  </div>
+
+  <script>
+    // 支援網址參數 (?code=xxx&key=yyy)，也可直接修改下方預設字串
+    const params = new URLSearchParams(window.location.search);
+    const DATA = {
+      code: params.get("code") || "請替換為你的TTCheck代碼",
+      key:  params.get("key")  || "請替換為你的TTCheck密鑰"
+    };
+
+    document.getElementById("codeDisplay").textContent = DATA.code;
+    document.getElementById("keyDisplay").textContent = DATA.key;
+
+    function copyText(type, btnId) {
+      const text = DATA[type];
+      const btn = document.getElementById(btnId);
+      const originalText = btn.textContent;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showCopied(btn, originalText));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showCopied(btn, originalText);
+      }
+    }
+
+    function showCopied(btn, originalText) {
+      btn.textContent = "✅ 已複製到剪貼簿！";
+      btn.classList.add("copied");
+      setTimeout(() => {
+        btn.textContent = originalText;
+        btn.classList.remove("copied");
+      }, 2000);
+    }
+  </script>
+</body>
+</html>
