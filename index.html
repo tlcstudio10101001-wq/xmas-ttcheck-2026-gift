@@ -15,6 +15,11 @@
       border-radius: 24px; padding: 28px 22px; box-shadow: 0 20px 45px rgba(24, 38, 27, 0.25);
       border: 2px solid #d4af37; text-align: center; position: relative;
     }
+    .webview-alert {
+      display: none; background: #fff3cd; color: #7c4a03; border: 1px solid #f5d67b;
+      border-radius: 12px; padding: 10px 12px; font-size: 12.5px; line-height: 1.5;
+      margin-bottom: 16px; text-align: left; font-weight: 600;
+    }
     .icon-top {
       font-size: 26px; color: #c59b27; margin-bottom: 4px; letter-spacing: 6px;
     }
@@ -77,14 +82,34 @@
     .primary-download {
       display: block; width: 100%; text-align: center; text-decoration: none;
       background: #233827; color: #ffffff; font-size: 14px; font-weight: 800;
-      padding: 12px; border-radius: 12px; margin-top: 8px;
+      padding: 11px 12px; border-radius: 12px; margin-top: 8px;
     }
-    .sub-links { display: flex; gap: 8px; margin-top: 8px; }
-    .sub-btn {
+    .store-links { display: flex; gap: 8px; margin-top: 8px; }
+    .store-btn {
       flex: 1; text-align: center; text-decoration: none; font-size: 12.5px; font-weight: 700;
-      padding: 9px 6px; border-radius: 10px; background: #5c7c63; color: #ffffff;
+      padding: 8px 6px; border-radius: 10px; background: #5c7c63; color: #ffffff;
     }
-    .sub-btn.alt { background: #7b6a4f; }
+    .store-btn.web { background: #3b5240; }
+    .search-fallback {
+      margin-top: 8px; font-size: 12px; color: #57655a; background: #f6f4ee;
+      padding: 8px 10px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .invite-box {
+      margin-top: 8px; background: #fbf6ec; border: 1.5px dashed #d4af37;
+      border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .invite-info { font-size: 12.5px; color: #4a3b18; line-height: 1.45; }
+    .invite-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 15px; font-weight: 800; color: #9e3f32; letter-spacing: 0.5px;
+    }
+    .mini-copy {
+      border: 1px solid #cbbd9f; background: #fff; color: #233827; font-size: 12px;
+      font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+    }
+    .mini-copy.accent {
+      background: #c25949; color: #fff; border-color: #c25949;
+    }
 
     .tip-box {
       background: #fef9ec; border: 1px solid #f0dfa8; border-radius: 10px;
@@ -99,6 +124,10 @@
 </head>
 <body>
   <div class="card">
+    <div class="webview-alert" id="webviewAlert">
+      ⚠️ 偵測到您正在使用通訊軟體內建視窗，若點擊下載商店沒反應，請點右上角「<b>⋮</b>」或「<b>⋯</b>」選擇「<b>在預設瀏覽器中開啟</b>」。
+    </div>
+
     <div class="icon-top">🕊️ ✝️ ✨</div>
     <div class="en-title">MERRY CHRISTMAS</div>
     <h1>聖誕快樂・交換禮物卡</h1>
@@ -120,7 +149,7 @@
     <div class="steps">
       <div class="steps-title">✦ 已有帳號？3 步驟快速領取 ✦</div>
       1. 點擊上方按鈕複製【代碼】與【密鑰】<br />
-      2. 打開 BitoPro App 或網頁版 → 點選「<b>資產</b>」→「<b>TTCheck 禮物卡</b>」<br />
+      2. 打開 BitoPro App → 點選「<b>資產</b>」→「<b>TTCheck 禮物卡</b>」<br />
       3. 貼上「代碼」與「密鑰」，點選「<b>兌換</b>」即刻入帳！
     </div>
 
@@ -128,32 +157,41 @@
       <summary>🆕 第一次用？幣託 BitoPro 下載與註冊懶人包</summary>
       <div class="guide-body">
         <div class="guide-step">
-          <div class="guide-step-title">① 前往 BitoPro 官網下載 App 或直接註冊</div>
+          <div class="guide-step-title">① 下載 BitoPro App 或開啟官網</div>
           台灣合法合規交易所「幣託 BitoPro」，支援台幣直接出入金：
-          <a class="primary-download" href="https://www.bitopro.com/">🌐 前往 BitoPro 官網下載 App</a>
-          <div class="sub-links">
-            <a class="sub-btn" href="https://www.bitopro.com/users/sign_up">立即註冊帳號</a>
-            <a class="sub-btn alt" href="https://www.bitopro.com/users/sign_in">網頁版直接登入</a>
+          <a class="primary-download" id="primaryDownloadBtn" href="https://www.bitopro.com/users/sign_up">📲 前往下載 / 註冊 BitoPro</a>
+          <div class="store-links">
+            <a class="store-btn" href="https://apps.apple.com/tw/app/bitopro/id1393007496">iOS App Store</a>
+            <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.bitoex.bitoproapp">Android Play 商店</a>
+            <a class="store-btn web" href="https://www.bitopro.com/users/sign_up">網頁版註冊</a>
           </div>
-          <div style="font-size: 12px; color: #57655a; margin-top: 8px;">
-            ※ 進入官網首頁後即可找到官方 <b>App Store / Google Play / APK</b> 下載入口；若不想裝 App，也可以直接用手機網頁版登入兌換！
+          <div class="search-fallback">
+            <span>跳轉沒反應或顯示找不到？商店搜尋：<b>BitoPro</b></span>
+            <button class="mini-copy" id="btnCopyApp" onclick="copyRaw('BitoPro', 'btnCopyApp')">複製名稱</button>
           </div>
         </div>
 
         <div class="guide-step">
-          <div class="guide-step-title">② 註冊帳號（約 2 分鐘）</div>
-          點擊「<b>註冊</b>」，輸入常用 <b>Email</b> 與密碼（需含大小寫英文與數字），完成信箱與手機簡訊驗證碼即可建立帳號。
+          <div class="guide-step-title">② 註冊帳號並填入推薦碼（享交易手續費折抵）</div>
+          開啟 App 點擊「<b>註冊</b>」，輸入常用 <b>Email</b> 與密碼（需含大小寫英文與數字），在「推薦碼」欄位填入以下代碼，完成信箱與手機簡訊驗證即可建立帳號：
+          <div class="invite-box">
+            <div class="invite-info">
+              🎁 專屬推薦碼（享手續費折扣）：<br />
+              <span class="invite-code">4190708969</span>
+            </div>
+            <button class="mini-copy accent" id="btnCopyInvite" onclick="copyRaw('4190708969', 'btnCopyInvite')">複製推薦碼</button>
+          </div>
         </div>
 
         <div class="guide-step">
           <div class="guide-step-title">③ 完成實名身份認證（KYC）</div>
           依台灣洗錢防制規範，領取與提領前需完成實名認證：
           <br />• <b>準備資料</b>：中華民國身分證（外籍人士用居留證）＋ 個人銀行存摺／網銀帳號封面。
-          <br />• <b>操作路徑</b>：點選頭像 →「<b>身份驗證</b>」，拍攝身分證正反面、人臉辨識並填寫銀行帳戶送出。
+          <br />• <b>操作路徑</b>：點選左上角人像 →「<b>身份驗證</b>」，用手機拍攝身分證正反面、人臉辨識並填寫銀行帳戶送出。
         </div>
 
         <div class="tip-box">
-          💡 <b>貼心提醒：</b>身份與銀行審核通常需 <b>1～3 個工作天</b>。禮物卡在有效期限前都能隨時兌換，先安心完成認證，審核通過後再回來複製代碼與密鑰領取即可！若想換成新台幣，在平台內賣出換成 TWD 後就能直接提領到綁定的銀行帳戶。
+          💡 <b>貼心提醒：</b>身份與銀行審核通常需 <b>1～3 個工作天</b>。禮物卡在有效期限前都能隨時兌換，先安心完成認證，審核通過後再回來複製代碼與密鑰領取即可！若想換成新台幣，在 App 內賣出換成 TWD 後就能直接提領到綁定的銀行帳戶。
         </div>
       </div>
     </details>
@@ -162,6 +200,9 @@
   </div>
 
   <script>
+    const REFERRAL_CODE = "4190708969";
+    const SIGNUP_URL = "https://www.bitopro.com/users/sign_up" + "?referrer=" + REFERRAL_CODE;
+
     const params = new URLSearchParams(window.location.search);
     const DATA = {
       code: params.get("code") || "請替換為你的TTCheck代碼",
@@ -171,8 +212,35 @@
     document.getElementById("codeDisplay").textContent = DATA.code;
     document.getElementById("keyDisplay").textContent = DATA.key;
 
+    document.querySelectorAll('a[href="https://www.bitopro.com/users/sign_up"]').forEach((el) => {
+      el.href = SIGNUP_URL;
+    });
+
+    (function detectEnvironment() {
+      const ua = navigator.userAgent || "";
+      const isInApp = /Line|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua);
+      if (isInApp) {
+        document.getElementById("webviewAlert").style.display = "block";
+      }
+
+      const primaryBtn = document.getElementById("primaryDownloadBtn");
+      if (/iPhone|iPad|iPod/i.test(ua)) {
+        primaryBtn.href = "https://apps.apple.com/tw/app/bitopro/id1393007496";
+        primaryBtn.textContent = "🍎 前往 App Store 下載 BitoPro";
+      } else if (/Android/i.test(ua)) {
+        primaryBtn.href = "https://play.google.com/store/apps/details?id=com.bitoex.bitoproapp";
+        primaryBtn.textContent = "🤖 前往 Google Play 下載 BitoPro";
+      } else {
+        primaryBtn.href = SIGNUP_URL;
+        primaryBtn.textContent = "💻 前往 BitoPro 官方網頁版註冊";
+      }
+    })();
+
     function copyText(type, btnId) {
-      const text = DATA[type];
+      copyRaw(DATA[type], btnId);
+    }
+
+    function copyRaw(text, btnId) {
       const btn = document.getElementById(btnId);
       const originalText = btn.textContent;
 
