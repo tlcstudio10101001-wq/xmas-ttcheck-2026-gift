@@ -46,33 +46,44 @@
     .btn-key:active { background: #a34739; }
     .copied { background: #2e7d32 !important; }
 
-    .steps {
-      text-align: left; font-size: 13.5px; color: #374151; background: #f4f1e8;
-      border: 1px solid #e2dac3; border-radius: 16px; padding: 16px; margin-top: 16px; line-height: 1.65;
+    /* 分頁切換：老手直接領 vs 新手從零開始 */
+    .tab-bar {
+      display: flex; background: #eae4d3; border-radius: 14px; padding: 4px; margin-top: 18px; gap: 4px;
     }
-    .steps-title { font-weight: 800; color: #233827; margin-bottom: 6px; font-size: 14px; text-align: center; }
+    .tab-btn {
+      flex: 1; border: none; background: transparent; padding: 10px 8px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 800; color: #526356; cursor: pointer; transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: #ffffff; color: #233827; box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .tab-panel { display: none; text-align: left; margin-top: 12px; }
+    .tab-panel.active { display: block; }
 
-    /* 新手懶人包摺疊區 */
-    details.guide {
-      margin-top: 14px; background: #ffffff; border: 1.5px solid #d9cbb0;
-      border-radius: 16px; text-align: left; overflow: hidden;
+    .guide-card {
+      background: #ffffff; border: 1.5px solid #e2dac3; border-radius: 16px;
+      padding: 15px 16px; font-size: 13px; color: #374151; line-height: 1.65; margin-bottom: 12px;
     }
-    details.guide summary {
-      list-style: none; padding: 14px 16px; font-size: 14px; font-weight: 800;
-      color: #8f392c; background: #fbf6ec; cursor: pointer;
-      display: flex; align-items: center; justify-content: space-between;
+    .guide-card-title {
+      font-weight: 800; color: #233827; font-size: 14px; margin-bottom: 8px;
+      display: flex; align-items: center; gap: 6px;
     }
-    details.guide summary::-webkit-details-marker { display: none; }
-    details.guide summary::after {
-      content: "點擊展開 ▾"; font-size: 12px; font-weight: 700; color: #5c7c63;
-      background: #eef3ef; padding: 3px 8px; border-radius: 999px;
+    .badge-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%; background: #5c7c63; color: #fff;
+      font-size: 12px; font-weight: 800; flex-shrink: 0;
     }
-    details.guide[open] summary::after { content: "收合 ▴"; }
+    .badge-num.red { background: #c25949; }
 
-    .guide-body { padding: 14px 16px 16px; font-size: 13px; color: #374151; line-height: 1.65; }
-    .guide-step { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed #e5dec9; }
-    .guide-step:last-of-type { border-bottom: none; margin-bottom: 6px; padding-bottom: 0; }
-    .guide-step-title { font-weight: 800; color: #233827; margin-bottom: 4px; font-size: 13.5px; }
+    .path-pill {
+      display: inline-block; background: #f3f0e6; border: 1px solid #dfd6be;
+      color: #233827; font-weight: 700; font-size: 12.5px; padding: 3px 8px;
+      border-radius: 6px; margin: 3px 0;
+    }
+    .warn-inline {
+      background: #fff4f2; border-left: 3px solid #c25949; padding: 7px 10px;
+      margin-top: 8px; font-size: 12.5px; color: #8c2f23; border-radius: 0 8px 8px 0;
+    }
 
     .primary-download {
       display: block; width: 100%; text-align: center; text-decoration: none;
@@ -97,17 +108,15 @@
       border: 1px solid #cbbd9f; background: #fff; color: #233827; font-size: 12px;
       font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer; white-space: nowrap;
     }
-    .mini-copy.accent {
-      background: #c25949; color: #fff; border-color: #c25949;
-    }
+    .mini-copy.accent { background: #c25949; color: #fff; border-color: #c25949; }
 
     .tip-box {
-      background: #fef9ec; border: 1px solid #f0dfa8; border-radius: 10px;
-      padding: 10px 12px; font-size: 12.5px; color: #6e5214; margin-top: 8px;
+      background: #fef9ec; border: 1px solid #f0dfa8; border-radius: 12px;
+      padding: 11px 13px; font-size: 12.5px; color: #6e5214; line-height: 1.6;
     }
 
     .footer-ribbon {
-      margin-top: 20px; background: #c25949; color: #fdfbf7; font-weight: 700; font-size: 14px;
+      margin-top: 18px; background: #c25949; color: #fdfbf7; font-weight: 700; font-size: 14px;
       padding: 8px 16px; border-radius: 10px; letter-spacing: 1px;
     }
   </style>
@@ -132,47 +141,72 @@
       <button class="copy-btn btn-key" id="btnKey" onclick="copyText('key', 'btnKey')">🔑 點擊複製密鑰</button>
     </div>
 
-    <div class="steps">
-      <div class="steps-title">✦ 已有帳號？3 步驟快速領取 ✦</div>
-      1. 點擊上方按鈕複製【代碼】與【密鑰】<br />
-      2. <a href="https://www.bitopro.com" target="_blank" rel="noopener noreferrer" style="color:#233827;font-weight:700;">開啟 BitoPro 官網</a> 或 App → 點選「<b>資產</b>」→「<b>TTCheck 禮物卡</b>」<br />
-      3. 貼上「代碼」與「密鑰」，點選「<b>兌換</b>」即刻入帳！
+    <!-- 角色切換分頁 -->
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tabBtnNew" onclick="switchTab('new')">🆕 新手完整教學（從註冊到變現）</button>
+      <button class="tab-btn" id="tabBtnFast" onclick="switchTab('fast')">⚡ 已有帳號快速兌換</button>
     </div>
 
-    <details class="guide" id="onboardingGuide">
-      <summary>🆕 第一次用？幣託 BitoPro 註冊與領取懶人包</summary>
-      <div class="guide-body">
-        <div class="guide-step">
-          <div class="guide-step-title">① 前往 BitoPro 官網註冊帳號（約 2 分鐘）</div>
-          台灣合法合規交易所「幣託 BitoPro」，支援手機／電腦瀏覽器直接開戶與領取，註冊後官網內亦提供 iOS / Android 官方 App 下載連結：
-          <a class="primary-download" id="signupBtn" href="https://www.bitopro.com/users/sign_up" target="_blank" rel="noopener noreferrer" onclick="openInNewTab(event, this.href)">🌐 前往 BitoPro 官網註冊（自動帶入邀請碼）</a>
-          <a class="sub-link" href="https://www.bitopro.com" target="_blank" rel="noopener noreferrer" onclick="openInNewTab(event, this.href)">前往 BitoPro 官方首頁（下載 App / 登入）</a>
-          <div class="invite-box">
-            <div class="invite-info">
-              🎁 專屬推薦碼（享交易手續費折抵）：<br />
-              <span class="invite-code">4190708969</span>
-            </div>
-            <button class="mini-copy accent" id="btnCopyInvite" onclick="copyRaw('4190708969', 'btnCopyInvite')">複製推薦碼</button>
+    <!-- 分頁一：新手一條龍圖文式指南 -->
+    <div class="tab-panel active" id="panelNew">
+      <div class="guide-card">
+        <div class="guide-card-title"><span class="badge-num">1</span> 註冊帳號（約 2 分鐘）</div>
+        點擊下方前往台灣合法交易所「幣託 BitoPro」官網開戶，輸入 Email 與密碼，確認推薦碼欄位已填入 <b>4190708969</b>，完成信箱與手機簡訊驗證：
+        <a class="primary-download" id="signupBtn" href="https://www.bitopro.com/users/sign_up" target="_blank" rel="noopener noreferrer" onclick="openInNewTab(event, this.href)">🌐 前往 BitoPro 官網註冊（新視窗開啟）</a>
+        <div class="invite-box">
+          <div class="invite-info">
+            🎁 專屬推薦碼（享交易手續費折抵）：<br />
+            <span class="invite-code">4190708969</span>
           </div>
-        </div>
-
-        <div class="guide-step">
-          <div class="guide-step-title">② 完成基本信箱與手機驗證</div>
-          在官網註冊頁輸入常用 <b>Email</b> 與密碼（需含大小寫英文與數字），確認推薦碼欄位已帶入 <b>4190708969</b>，完成信箱與手機簡訊驗證即可建立帳號。
-        </div>
-
-        <div class="guide-step">
-          <div class="guide-step-title">③ 完成實名身份認證（KYC）</div>
-          依台灣洗錢防制規範，領取與提領前需完成實名認證：
-          <br />• <b>準備資料</b>：中華民國身分證（外籍人士用居留證）＋ 個人銀行存摺／網銀帳號封面。
-          <br />• <b>操作路徑</b>：登入後點選個人頭像 →「<b>身份驗證</b>」，拍攝身分證正反面、人臉辨識並填寫銀行帳戶送出。
-        </div>
-
-        <div class="tip-box">
-          💡 <b>貼心提醒：</b>身份與銀行審核通常需 <b>1～3 個工作天</b>。禮物卡在有效期限前都能隨時兌換，先安心完成認證，審核通過後再回來複製代碼與密鑰，直接在官網或 App 領取即可！若想換成新台幣，賣出換成 TWD 後就能直接提領到綁定的銀行帳戶。
+          <button class="mini-copy accent" id="btnCopyInvite" onclick="copyRaw('4190708969', 'btnCopyInvite')">複製推薦碼</button>
         </div>
       </div>
-    </details>
+
+      <div class="guide-card">
+        <div class="guide-card-title"><span class="badge-num">2</span> 完成實名身份認證（KYC）</div>
+        依台灣法規，需完成認證（Level 2）才能兌換禮物卡與提領台幣：
+        <br />• <b>準備資料</b>：身分證（外籍用居留證）＋ 個人銀行帳號。
+        <br />• <b>操作路徑</b>：登入後點右上角人像 → <span class="path-pill">身份驗證</span>，依畫面拍攝證件、人臉辨識並綁定銀行帳戶。
+        <br />• <b>審核時間</b>：送出後約 <b>1～3 個工作天</b>通過（禮物卡在有效期限前都能隨時領，不用急）。
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-card-title"><span class="badge-num red">3</span> 找到「TTCheck 禮物卡」兌換入帳</div>
+        審核通過並登入 BitoPro（網頁版或官方 App 皆可）後：
+        <br />1. <b>網頁版路徑</b>：點選上方選單 <span class="path-pill">錢包 / 資產</span> → 左側選單找到 <span class="path-pill">TTCheck 禮物卡</span> → 切換到「<b>兌換</b>」分頁。
+        <br />2. <b>App 版路徑</b>：點選底部 <span class="path-pill">資產</span> → 上方功能列找 <span class="path-pill">TTCheck</span>（或點「更多」展開功能）。
+        <br />3. 回到本頁面複製上方 <b>【代碼】</b> 貼入第一欄 → 點「<b>檢查代碼</b>」就會看到抽中的幣別與金額！
+        <br />4. 再複製上方 <b>【密鑰】</b> 貼入第二欄 → 點「<b>兌換</b>」，加密貨幣就會<b>零手續費</b>直接入帳。
+        <div class="warn-inline">
+          ⚠️ <b>注意不要點錯！</b>選單裡另一個叫「兌換碼」的是官方活動序號，請務必進 <b>「TTCheck 禮物卡」</b> 才有代碼＋密鑰兩個欄位。
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <div class="guide-card-title"><span class="badge-num">4</span> 領到之後怎麼用？（換台幣出金 / 留著投資）</div>
+        • <b>想直接換成新台幣領出來</b>：
+          <br />1. 點選 <span class="path-pill">交易 / 買賣</span>，選擇你領到的幣種對台幣（例如 <b>USDT/TWD</b> 或 <b>BTC/TWD</b>），點選「<b>賣出</b>」（選「市價單」可立即成交換成台幣 TWD）。
+          <br />2. 回到 <span class="path-pill">資產</span> → 點選 <b>TWD（新台幣）</b> → <span class="path-pill">提領</span>，輸入金額就會直接匯入你綁定的銀行帳戶。
+        <br />• <b>想繼續放著存幣</b>：不需任何操作，資產會安全存放在你的 BitoPro 錢包裡，隨時可查看漲跌。
+      </div>
+
+      <div class="tip-box">
+        💡 <b>小提醒：</b>若想下載手機 App，登入 <a href="https://www.bitopro.com" target="_blank" rel="noopener noreferrer" onclick="openInNewTab(event, this.href)" style="color:#6e5214;font-weight:800;">BitoPro 官網</a> 後拉到頁面最下方即有官方 iOS / Android 下載入口。
+      </div>
+    </div>
+
+    <!-- 分頁二：已有帳號快速兌換 -->
+    <div class="tab-panel" id="panelFast">
+      <div class="guide-card">
+        <div class="guide-card-title"><span class="badge-num red">⚡</span> 已有 BitoPro 帳號 3 步驟領取</div>
+        1. 點擊上方綠色按鈕複製 <b>【TTCheck 代碼】</b>。<br />
+        2. 開啟 <a href="https://www.bitopro.com" target="_blank" rel="noopener noreferrer" onclick="openInNewTab(event, this.href)" style="color:#233827;font-weight:800;">BitoPro 官網</a> 或 App → 進入 <span class="path-pill">資產</span> → <span class="path-pill">TTCheck 禮物卡</span> →「<b>兌換</b>」。<br />
+        3. 貼上【代碼】點「<b>檢查代碼</b>」確認金額，再回來複製紅色按鈕的 <b>【TTCheck 密鑰】</b> 貼上並點「<b>兌換</b>」即完成入帳！
+        <div class="warn-inline">
+          ⚠️ 請確認進入的是 <b>「TTCheck 禮物卡」</b>（需同時輸入代碼與密鑰），而非活動專用的「兌換碼」。
+        </div>
+      </div>
+    </div>
 
     <div class="footer-ribbon">祝你聖誕快樂・以馬內利</div>
   </div>
@@ -190,6 +224,14 @@
     document.getElementById("codeDisplay").textContent = DATA.code;
     document.getElementById("keyDisplay").textContent = DATA.key;
     document.getElementById("signupBtn").href = SIGNUP_URL;
+
+    function switchTab(tab) {
+      const isNew = tab === "new";
+      document.getElementById("tabBtnNew").classList.toggle("active", isNew);
+      document.getElementById("tabBtnFast").classList.toggle("active", !isNew);
+      document.getElementById("panelNew").classList.toggle("active", isNew);
+      document.getElementById("panelFast").classList.toggle("active", !isNew);
+    }
 
     function openInNewTab(e, url) {
       const newWin = window.open(url, "_blank", "noopener,noreferrer");
