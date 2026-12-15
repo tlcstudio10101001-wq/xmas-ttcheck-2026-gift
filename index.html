@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>🎄 聖誕快樂・交換禮物卡｜BitoPro TTCheck</title>
+  <title>🎄 聖誕快樂・交換禮物卡｜BitoPro TTCheck 數位祝福禮</title>
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif; }
     body {
@@ -22,11 +22,42 @@
       font-size: 13px; font-weight: 800; letter-spacing: 2px; color: #c25949; margin-bottom: 6px;
     }
     h1 { font-size: 24px; margin: 0 0 6px; color: #233827; font-weight: 800; }
-    .sub-brand { font-size: 15px; font-weight: 600; color: #3b5240; margin-bottom: 12px; }
+    .sub-brand { font-size: 15px; font-weight: 600; color: #3b5240; margin-bottom: 10px; }
     .blessing {
       display: inline-block; background: #ffffff; color: #9e3f32; border: 1px solid #e5d8b8;
-      font-weight: 700; font-size: 14px; padding: 5px 16px; border-radius: 999px; margin-bottom: 20px;
+      font-weight: 700; font-size: 14px; padding: 5px 16px; border-radius: 999px; margin-bottom: 14px;
     }
+    .denomination-pill {
+      background: #fbf6ec; border: 1.5px solid #e5d4a6; border-radius: 14px;
+      padding: 10px 14px; margin-bottom: 16px; font-size: 13.5px; color: #4a3b18;
+      font-weight: 700; line-height: 1.45;
+    }
+    .denomination-pill span {
+      color: #9e3f32; font-weight: 800;
+    }
+
+    details.letter-box {
+      background: #fffdf8; border: 1.5px solid #dfd3b4; border-radius: 16px;
+      margin-bottom: 16px; text-align: left; overflow: hidden;
+    }
+    details.letter-box summary {
+      list-style: none; padding: 12px 16px; font-size: 13.5px; font-weight: 800;
+      color: #233827; background: #f7f2e4; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    details.letter-box summary::-webkit-details-marker { display: none; }
+    details.letter-box summary::after {
+      content: "收合 ▴"; font-size: 12px; font-weight: 700; color: #5c7c63;
+      background: #ffffff; padding: 2px 8px; border-radius: 999px; border: 1px solid #dfd6be;
+    }
+    details.letter-box:not([open]) summary::after { content: "展開閱讀 ▾"; }
+    .letter-content {
+      padding: 14px 16px; font-size: 13.5px; color: #3a3428; line-height: 1.75;
+    }
+    .letter-content p { margin: 0 0 10px; }
+    .letter-closing { margin-top: 12px; font-weight: 700; color: #233827; }
+    .letter-sign { text-align: right; font-weight: 800; color: #8f392c; margin-top: 4px; }
+
     .box {
       background: #ffffff; border: 1.5px solid #e6dec8; border-radius: 16px; padding: 14px; margin-bottom: 14px; text-align: left;
     }
@@ -91,10 +122,6 @@
       padding: 12px; border-radius: 12px; margin-top: 8px;
     }
     .primary-download:active { background: #19291c; }
-    .sub-link {
-      display: block; text-align: center; margin-top: 8px; font-size: 12.5px;
-      color: #3b5240; text-decoration: underline; font-weight: 600;
-    }
     .invite-box {
       margin-top: 8px; background: #fbf6ec; border: 1.5px dashed #d4af37;
       border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -125,9 +152,22 @@
   <div class="card">
     <div class="icon-top">🕊️ ✝️ ✨</div>
     <div class="en-title">MERRY CHRISTMAS</div>
-    <h1>聖誕快樂・交換禮物卡</h1>
-    <div class="sub-brand">BitoPro TTCheck 數位紅包</div>
+    <h1>BitoPro TTCheck 數位祝福禮</h1>
+    <div class="sub-brand">聖誕交換禮物卡</div>
     <div class="blessing">喜樂平安・主恩滿溢</div>
+
+    <div class="denomination-pill">
+      面額：<span>0.00133 比特幣 BTC</span>（約合 NT$ 2,000）
+    </div>
+
+    <details class="letter-box" open>
+      <summary>✉️ 給主內家人的聖誕祝福語</summary>
+      <div class="letter-content">
+        <p>你好，我親愛的主內家人。很高興能夠在歲末年終之際，與你共同餐敘，並以彼此精心預備的禮物分享節慶的喜悅。回顧過去的一年，也許充滿驚奇，跌宕起伏；亦或是波瀾不驚，潛行在死蔭幽谷中。紀念我們的天父在我們生命中的保守與看顧，無論是否諸事亨通，都能時刻領受從祂而來的恩典與喜樂。展望新的一年，舊事已然逝去，期許我們都能存謙卑的心與盼望，書寫人生新的篇章，如鷹展翅上騰。</p>
+        <div class="letter-closing">敬祝 蒙神保守 出入平安</div>
+        <div class="letter-sign">主內弟兄 柏豪 敬上</div>
+      </div>
+    </details>
 
     <div class="box">
       <div class="label">STEP 1｜TTCheck 代碼（可先查詢金額）</div>
@@ -175,8 +215,8 @@
         審核通過並登入 BitoPro（網頁版或官方 App 皆可）後：
         <br />1. <b>網頁版路徑</b>：點選上方選單 <span class="path-pill">錢包 / 資產</span> → 左側選單找到 <span class="path-pill">TTCheck 禮物卡</span> → 切換到「<b>兌換</b>」分頁。
         <br />2. <b>App 版路徑</b>：點選底部 <span class="path-pill">資產</span> → 上方功能列找 <span class="path-pill">TTCheck</span>（或點「更多」展開功能）。
-        <br />3. 回到本頁面複製上方 <b>【代碼】</b> 貼入第一欄 → 點「<b>檢查代碼</b>」就會看到抽中的幣別與金額！
-        <br />4. 再複製上方 <b>【密鑰】</b> 貼入第二欄 → 點「<b>兌換</b>」，加密貨幣就會<b>零手續費</b>直接入帳。
+        <br />3. 回到本頁面複製上方 <b>【代碼】</b> 貼入第一欄 → 點「<b>檢查代碼</b>」就會看到這份 <b>0.00133 比特幣（BTC）</b> 禮物！
+        <br />4. 再複製上方 <b>【密鑰】</b> 貼入第二欄 → 點「<b>兌換</b>」，比特幣就會<b>零手續費</b>直接入帳。
         <div class="warn-inline">
           ⚠️ <b>注意不要點錯！</b>選單裡另一個叫「兌換碼」的是官方活動序號，請務必進 <b>「TTCheck 禮物卡」</b> 才有代碼＋密鑰兩個欄位。
         </div>
@@ -185,9 +225,9 @@
       <div class="guide-card">
         <div class="guide-card-title"><span class="badge-num">4</span> 領到之後怎麼用？（換台幣出金 / 留著投資）</div>
         • <b>想直接換成新台幣領出來</b>：
-          <br />1. 點選 <span class="path-pill">交易 / 買賣</span>，選擇你領到的幣種對台幣（例如 <b>USDT/TWD</b> 或 <b>BTC/TWD</b>），點選「<b>賣出</b>」（選「市價單」可立即成交換成台幣 TWD）。
+          <br />1. 點選 <span class="path-pill">交易 / 買賣</span>，選擇 <b>BTC/TWD（比特幣／新台幣）</b>，點選「<b>賣出</b>」（選「市價單」可立即成交換成台幣 TWD）。
           <br />2. 回到 <span class="path-pill">資產</span> → 點選 <b>TWD（新台幣）</b> → <span class="path-pill">提領</span>，輸入金額就會直接匯入你綁定的銀行帳戶。
-        <br />• <b>想繼續放著存幣</b>：不需任何操作，資產會安全存放在你的 BitoPro 錢包裡，隨時可查看漲跌。
+        <br />• <b>想繼續放著存幣</b>：不需任何操作，你的比特幣會安全存放在 BitoPro 錢包裡，隨時可查看漲跌。
       </div>
 
       <div class="tip-box">
@@ -201,14 +241,14 @@
         <div class="guide-card-title"><span class="badge-num red">⚡</span> 已有 BitoPro 帳號 3 步驟領取</div>
         1. 點擊上方綠色按鈕複製 <b>【TTCheck 代碼】</b>。<br />
         2. 開啟 <a href="https://www.bitopro.com" target="_blank" rel="noopener noreferrer" onclick="openInNewTab(event, this.href)" style="color:#233827;font-weight:800;">BitoPro 官網</a> 或 App → 進入 <span class="path-pill">資產</span> → <span class="path-pill">TTCheck 禮物卡</span> →「<b>兌換</b>」。<br />
-        3. 貼上【代碼】點「<b>檢查代碼</b>」確認金額，再回來複製紅色按鈕的 <b>【TTCheck 密鑰】</b> 貼上並點「<b>兌換</b>」即完成入帳！
+        3. 貼上【代碼】點「<b>檢查代碼</b>」確認 <b>0.00133 比特幣（BTC）</b>，再回來複製紅色按鈕的 <b>【TTCheck 密鑰】</b> 貼上並點「<b>兌換</b>」即完成入帳！
         <div class="warn-inline">
           ⚠️ 請確認進入的是 <b>「TTCheck 禮物卡」</b>（需同時輸入代碼與密鑰），而非活動專用的「兌換碼」。
         </div>
       </div>
     </div>
 
-    <div class="footer-ribbon">祝你聖誕快樂・以馬內利</div>
+    <div class="footer-ribbon">敬祝 聖誕佳節愉快 以馬內利</div>
   </div>
 
   <script>
