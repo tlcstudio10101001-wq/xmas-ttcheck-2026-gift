@@ -28,23 +28,6 @@
       font-weight: 700; font-size: 14px; padding: 5px 16px; border-radius: 999px; margin-bottom: 14px;
     }
 
-    /* 醒目的面額資訊區塊（緊鄰金鑰與代碼區） */
-    .denomination-card {
-      background: linear-gradient(135deg, #fffaf0 0%, #fdf2dc 100%);
-      border: 2px solid #d4af37; border-radius: 16px;
-      padding: 14px 16px; margin-bottom: 14px;
-      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.14);
-    }
-    .denom-label {
-      font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #8c6a15; margin-bottom: 4px;
-    }
-    .denom-main {
-      font-size: 22px; font-weight: 900; color: #9e3f32; line-height: 1.25;
-    }
-    .denom-sub {
-      font-size: 13.5px; font-weight: 700; color: #4a3b18; margin-top: 3px;
-    }
-
     details.letter-box {
       background: #fffdf8; border: 1.5px solid #dfd3b4; border-radius: 16px;
       margin-bottom: 16px; text-align: left; overflow: hidden;
@@ -66,6 +49,36 @@
     .letter-content p { margin: 0 0 10px; }
     .letter-closing { margin-top: 12px; font-weight: 700; color: #233827; }
     .letter-sign { text-align: right; font-weight: 800; color: #8f392c; margin-top: 4px; }
+
+    /* 緊貼代碼與密鑰上方的醒目面額卡片 */
+    .amount-card {
+      background: linear-gradient(135deg, #fffdf8 0%, #fbf3e0 100%);
+      border: 2px solid #d4af37;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.12);
+    }
+    .amount-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #7c5f17;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .amount-main {
+      font-size: 22px;
+      font-weight: 900;
+      color: #9e3f32;
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+    .amount-sub {
+      font-size: 14px;
+      font-weight: 700;
+      color: #233827;
+    }
 
     .box {
       background: #ffffff; border: 1.5px solid #e6dec8; border-radius: 16px; padding: 14px; margin-bottom: 14px; text-align: left;
@@ -174,10 +187,10 @@
       </div>
     </details>
 
-    <div class="denomination-card">
-      <div class="denom-label">🎁 禮物面額</div>
-      <div class="denom-main">0.00133 比特幣（BTC）</div>
-      <div class="denom-sub">約合 NT$ 2,000 新台幣</div>
+    <div class="amount-card">
+      <div class="amount-label">🎁 本禮物卡面額</div>
+      <div class="amount-main">0.00133 比特幣（BTC）</div>
+      <div class="amount-sub">約合 NT$ 2,000（免手續費入帳）</div>
     </div>
 
     <div class="box">
