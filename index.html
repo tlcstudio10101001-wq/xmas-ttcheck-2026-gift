@@ -27,13 +27,22 @@
       display: inline-block; background: #ffffff; color: #9e3f32; border: 1px solid #e5d8b8;
       font-weight: 700; font-size: 14px; padding: 5px 16px; border-radius: 999px; margin-bottom: 14px;
     }
-    .denomination-pill {
-      background: #fbf6ec; border: 1.5px solid #e5d4a6; border-radius: 14px;
-      padding: 10px 14px; margin-bottom: 16px; font-size: 13.5px; color: #4a3b18;
-      font-weight: 700; line-height: 1.45;
+
+    /* 醒目的面額資訊區塊（緊鄰金鑰與代碼區） */
+    .denomination-card {
+      background: linear-gradient(135deg, #fffaf0 0%, #fdf2dc 100%);
+      border: 2px solid #d4af37; border-radius: 16px;
+      padding: 14px 16px; margin-bottom: 14px;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.14);
     }
-    .denomination-pill span {
-      color: #9e3f32; font-weight: 800;
+    .denom-label {
+      font-size: 12px; font-weight: 800; letter-spacing: 1px; color: #8c6a15; margin-bottom: 4px;
+    }
+    .denom-main {
+      font-size: 22px; font-weight: 900; color: #9e3f32; line-height: 1.25;
+    }
+    .denom-sub {
+      font-size: 13.5px; font-weight: 700; color: #4a3b18; margin-top: 3px;
     }
 
     details.letter-box {
@@ -156,10 +165,6 @@
     <div class="sub-brand">聖誕交換禮物卡</div>
     <div class="blessing">喜樂平安・主恩滿溢</div>
 
-    <div class="denomination-pill">
-      面額：<span>0.00133 比特幣 BTC</span>（約合 NT$ 2,000）
-    </div>
-
     <details class="letter-box" open>
       <summary>✉️ 給主內家人的聖誕祝福語</summary>
       <div class="letter-content">
@@ -168,6 +173,12 @@
         <div class="letter-sign">主內弟兄 柏豪 敬上</div>
       </div>
     </details>
+
+    <div class="denomination-card">
+      <div class="denom-label">🎁 禮物面額</div>
+      <div class="denom-main">0.00133 比特幣（BTC）</div>
+      <div class="denom-sub">約合 NT$ 2,000 新台幣</div>
+    </div>
 
     <div class="box">
       <div class="label">STEP 1｜TTCheck 代碼（可先查詢金額）</div>
